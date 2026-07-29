@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Калькулятор предварительной стоимости разработки бизнес-презентаций.">
+  <title>Калькулятор стоимости презентации</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/prices.js" defer></script>
+  <script src="js/calculator.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="container hero__inner">
+      <span class="eyebrow">Предварительная оценка проекта</span>
+      <h1>Рассчитайте стоимость презентации</h1>
+      <p>Выберите параметры проекта и получите предварительный расчёт стоимости.</p>
+    </div>
+  </header>
+
+  <main class="container calculator-layout">
+    <form class="settings" id="calculator-form">
+      <section class="panel">
+        <div class="section-heading">
+          <span class="step">01</span>
+          <div>
+            <h2>Основная услуга</h2>
+            <p>Выберите один формат работы</p>
+          </div>
+        </div>
+        <div class="service-grid" id="service-cards">
+          <button class="service-card is-selected" type="button" data-service="design" aria-pressed="true">
+            <span class="service-card__number">01</span>
+            <strong>Дизайн готовой презентации</strong>
+            <span>У вас уже есть текст, структура и материалы. Требуется профессиональное визуальное оформление.</span>
+            <span class="service-card__check" aria-hidden="true">✓</span>
+          </button>
+          <button class="service-card" type="button" data-service="presentationFromScratch" aria-pressed="false">
+            <span class="service-card__number">02</span>
+            <strong>Презентация под ключ</strong>
+            <span>Разработка презентации с нуля: структура, содержание и дизайн.</span>
+            <span class="service-card__check" aria-hidden="true">✓</span>
+          </button>
+          <button class="service-card" type="button" data-service="powerpointTemplate" aria-pressed="false">
+            <span class="service-card__number">03</span>
+            <strong>Шаблон PowerPoint</strong>
+            <span>Создание редактируемого фирменного шаблона для команды.</span>
+            <span class="service-card__check" aria-hidden="true">✓</span>
+          </button>
+          <button class="service-card" type="button" data-service="audit" aria-pressed="false">
+            <span class="service-card__number">04</span>
+            <strong>Аудит презентации</strong>
+            <span>Разбор существующей презентации и рекомендации по улучшению.</span>
+            <span class="service-card__check" aria-hidden="true">✓</span>
+          </button>
+          <button class="service-card" type="button" data-service="salesStructure" aria-pressed="false">
+            <span class="service-card__number">05</span>
+            <strong>Структура продающей презентации</strong>
+            <span>Работа со смыслами, логикой и последовательностью подачи.</span>
+            <span class="service-card__check" aria-hidden="true">✓</span>
+          </button>
+          <button class="service-card" type="button" data-service="visualConcept" aria-pressed="false">
+            <span class="service-card__number">06</span>
+            <strong>Визуальная концепция</strong>
+            <span>Разработка визуального направления презентации.</span>
+            <span class="service-card__check" aria-hidden="true">✓</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="panel animated-panel" id="service-parameters">
+        <div class="section-heading">
+          <span class="step">02</span>
+          <div>
+            <h2>Параметры проекта</h2>
+            <p>Уточните объём и состав работы</p>
+          </div>
+        </div>
+
+        <div id="slide-parameters">
+          <div class="field-row">
+            <div>
+              <label for="slides">Количество слайдов</label>
+              <p>От 1 до 300 слайдов</p>
+            </div>
+            <div class="stepper">
+              <button type="button" data-stepper="slides" data-direction="-1" aria-label="Уменьшить количество слайдов">−</button>
+              <input id="slides" name="slides" type="number" min="1" max="300" step="1" value="10" inputmode="numeric">
+              <button type="button" data-stepper="slides" data-direction="1" aria-label="Увеличить количество слайдов">+</button>
+            </div>
+          </div>
+          <div class="field-row">
+            <div>
+              <label for="complex-slides">Высоконагруженные слайды</label>
+              <p>Графики, таблицы, схемы и инфографика</p>
+            </div>
+            <div class="stepper">
+              <button type="button" data-stepper="complex-slides" data-direction="-1" aria-label="Уменьшить количество высоконагруженных слайдов">−</button>
+              <input id="complex-slides" name="complexSlides" type="number" min="0" max="10" step="1" value="0" inputmode="numeric">
+              <button type="button" data-stepper="complex-slides" data-direction="1" aria-label="Увеличить количество высоконагруженных слайдов">+</button>
+            </div>
+          </div>
+          <label class="toggle-row">
+            <span>
+              <strong>Дополнительная работа Photoshop / Figma / нейросети</strong>
+              <small>Повышенная ставка применяется только к обычным слайдам</small>
+            </span>
+            <input id="ai-work" type="checkbox">
+            <span class="switch" aria-hidden="true"></span>
+          </label>
+        </div>
+
+        <div id="template-parameters" class="is-hidden">
+          <div class="choice-grid">
+            <button class="choice-card is-selected" type="button" data-template="standard" aria-pressed="true">
+              <strong>Стандартный шаблон</strong>
+              <span>Шаблон PowerPoint с 8–10 основными композициями.</span>
+              <b>25 000 ₽</b>
+            </button>
+            <button class="choice-card" type="button" data-template="complex" aria-pressed="false">
+              <strong>С высоконагруженными слайдами</strong>
+              <span>Графики, таблицы, схемы, дашборды и инфографика.</span>
+              <b>35 000 ₽</b>
+            </button>
+          </div>
+        </div>
+
+        <div id="fixed-service-note" class="service-note is-hidden"></div>
+      </section>
+
+      <section class="panel animated-panel" id="extras-panel">
+        <div class="section-heading">
+          <span class="step">03</span>
+          <div>
+            <h2>Дополнительные услуги</h2>
+            <p>Добавьте только то, что потребуется проекту</p>
+          </div>
+        </div>
+
+        <div class="option-list">
+          <div class="option" id="animation-option">
+            <label class="toggle-row">
+              <span>
+                <strong>Анимация</strong>
+                <small>1 000 ₽ за слайд</small>
+              </span>
+              <input id="has-animation" type="checkbox">
+              <span class="switch" aria-hidden="true"></span>
+            </label>
+            <div class="nested-field is-hidden" id="animation-field">
+              <label for="animation-slides">Количество слайдов с анимацией</label>
+              <input id="animation-slides" type="number" min="1" max="10" step="1" value="1" inputmode="numeric">
+            </div>
+          </div>
+
+          <div class="option">
+            <label class="toggle-row">
+              <span>
+                <strong>Визуальная метафора</strong>
+                <small>Ключевой визуальный образ, раскрывающий идею презентации</small>
+              </span>
+              <input id="has-metaphor" type="checkbox">
+              <span class="switch" aria-hidden="true"></span>
+            </label>
+          </div>
+
+          <div class="option">
+            <label class="toggle-row">
+              <span>
+                <strong>Обработка изображений</strong>
+                <small>Обтравка, коррекция света и цвета, лёгкая ретушь — 300 ₽ за изображение</small>
+              </span>
+              <input id="has-images" type="checkbox">
+              <span class="switch" aria-hidden="true"></span>
+            </label>
+            <div class="nested-field is-hidden" id="images-field">
+              <label for="image-count">Количество изображений</label>
+              <input id="image-count" type="number" min="1" max="300" step="1" value="1" inputmode="numeric">
+            </div>
+          </div>
+
+          <div class="option">
+            <label class="toggle-row">
+              <span>
+                <strong>Есть брендбук или обязательный фирменный стиль</strong>
+                <small>Брендбук помогает соблюдать фирменные требования компании. Итоговые особенности работы уточняются после изучения материалов.</small>
+              </span>
+              <input id="has-brandbook" type="checkbox">
+              <span class="switch" aria-hidden="true"></span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <span class="step">04</span>
+          <div>
+            <h2>Условия проекта</h2>
+            <p>Параметры, которые известны до начала работы</p>
+          </div>
+        </div>
+
+        <fieldset>
+          <legend>Срок выполнения</legend>
+          <div class="segmented">
+            <label>
+              <input type="radio" name="deadline" value="standard" checked>
+              <span><strong>Стандартный</strong><small>7–10 рабочих дней</small></span>
+            </label>
+            <label>
+              <input type="radio" name="deadline" value="urgent">
+              <span><strong>Срочный +40%</strong><small>1–2 дня, выходные или праздники</small></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Способ оплаты</legend>
+          <div class="segmented">
+            <label>
+              <input type="radio" name="payment" value="other" checked>
+              <span><strong>Другой способ</strong><small>Без дополнительного процента</small></span>
+            </label>
+            <label>
+              <input type="radio" name="payment" value="ip">
+              <span><strong>Через ИП +6%</strong><small>Начисляется после срочности</small></span>
+            </label>
+          </div>
+        </fieldset>
+      </section>
+
+      <section class="panel scenarios-panel">
+        <div class="section-heading">
+          <span class="step">05</span>
+          <div>
+            <h2>Если требования изменятся в процессе работы</h2>
+            <p>Некоторые изменения возникают уже после начала проекта. Ниже можно посмотреть, как они повлияют на стоимость.</p>
+          </div>
+        </div>
+        <p class="callout">Эти сценарии не входят в первоначальный расчёт.</p>
+        <div class="scenario-options">
+          <label class="scenario-option">
+            <input id="concept-change" type="checkbox">
+            <span class="scenario-option__box">
+              <b>+50%</b>
+              <strong>Смена утверждённой дизайн-концепции</strong>
+              <small>Если после утверждения дизайн-концепции требуется полностью изменить визуальное решение презентации.</small>
+            </span>
+          </label>
+          <label class="scenario-option">
+            <input id="print-preparation" type="checkbox">
+            <span class="scenario-option__box">
+              <b>+60%</b>
+              <strong>Допечатная подготовка</strong>
+              <small>Адаптация размеров, полей, цвета и верстки под требования типографии. Это не просто сохранение файла в PDF.</small>
+            </span>
+          </label>
+        </div>
+      </section>
+    </form>
+
+    <aside class="summary" aria-live="polite">
+      <div class="summary__top">
+        <span class="eyebrow">Ваш расчёт</span>
+        <h2>Стоимость проекта</h2>
+      </div>
+      <div id="summary-content"></div>
+      <div class="summary__total">
+        <span>Итоговая стоимость</span>
+        <strong id="final-price">16 000 ₽</strong>
+      </div>
+      <div id="individual-warning" class="warning is-hidden">
+        <strong>Проект требует индивидуального расчёта</strong>
+        <p>Указанная стоимость является предварительной. Для крупных проектов итоговая цена определяется после изучения материалов, сроков и требований.</p>
+      </div>
+      <div id="scenario-summary" class="scenario-summary is-hidden"></div>
+      <button class="copy-button" id="copy-calculation" type="button" aria-label="Скопировать расчёт стоимости">
+        <span>Скопировать расчёт</span>
+        <span aria-hidden="true">↗</span>
+      </button>
+      <p class="copy-status" id="copy-status" role="status"></p>
+    </aside>
+  </main>
+
+  <footer class="container footer-note">
+    <span aria-hidden="true">i</span>
+    <p>Расчёт является предварительным. Итоговая стоимость определяется после изучения материалов и уточнения задачи.</p>
+  </footer>
+</body>
+</html>
+
